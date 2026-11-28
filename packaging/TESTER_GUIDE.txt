@@ -1,0 +1,35 @@
+VarVEn tester guide
+===================
+
+VarVEn explores annotated variant tables. It is not a diagnostic system.
+
+WINDOWS
+-------
+1. Extract the ZIP file.
+2. Double-click VarVEn.exe.
+3. For an unsigned test build, SmartScreen may require "More info" and
+   "Run anyway".
+4. Keep the VarVEn control window open. Use Quit when finished.
+5. To remove a workspace, use its trash icon in the project list and confirm.
+   Referenced source files outside VarVEn are not deleted.
+
+MACOS
+-----
+1. Extract the complete ZIP file.
+2. Control-click VarVEn.app, choose Open, and confirm Open for unsigned builds.
+3. Keep the VarVEn control window open. Use Quit when finished.
+
+DATA AND PRIVACY
+----------------
+- Source files selected by folder path are read in place and are not modified.
+- Uploaded files are copied into VarVEn's application-data folder.
+- OMIM and ClinVar use internet access when configured.
+- Use de-identified test data.
+
+SUPPORTED INPUT
+---------------
+Annotated CSV, TSV, or TXT tables with chromosome, position, reference allele,
+alternate allele, and gene columns. Column names are mapped interactively.
+
+For errors, include the operating-system version and `launcher.log`. The
+control window's "Open data folder" button locates this file.
