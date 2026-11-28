@@ -421,7 +421,7 @@ def run_enrichment(project_id: str) -> dict[str, Any]:
         finally:
             client.close()
     else:
-        state["clinvar"].update({"status": "not_configured", "error": "Set NCBI_EMAIL and VARVIZ_GENOME_BUILD=GRCh37 or GRCh38 to enable automatic ClinVar enrichment"})
+        state["clinvar"].update({"status": "not_configured", "error": "Set NCBI_EMAIL and VARVEN_GENOME_BUILD=GRCh37 or GRCh38 to enable automatic ClinVar enrichment"})
 
     statuses = {state["omim"]["status"], state["clinvar"]["status"]}
     if statuses == {"not_configured"}:

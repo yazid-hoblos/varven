@@ -405,13 +405,13 @@ function ExportsPanel({ project }: { project: Project }) {
 
 export default function App() {
   const queryClient = useQueryClient();
-  const [selectedId, setSelectedId] = useState<string | undefined>(() => localStorage.getItem("varviz-project") || undefined);
+  const [selectedId, setSelectedId] = useState<string | undefined>(() => localStorage.getItem("varven-project") || undefined);
   const [showNew, setShowNew] = useState(false);
   const [deletingProject, setDeletingProject] = useState<Project | null>(null);
   const [exploring, setExploring] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { data: project, refetch } = useQuery({ queryKey: ["project", selectedId], queryFn: () => api.project(selectedId!), enabled: Boolean(selectedId), refetchInterval: (query) => query.state.data?.status === "processing" ? 1500 : false });
-  useEffect(() => { if (selectedId) localStorage.setItem("varviz-project", selectedId); else localStorage.removeItem("varviz-project"); }, [selectedId]);
+  useEffect(() => { if (selectedId) localStorage.setItem("varven-project", selectedId); else localStorage.removeItem("varven-project"); }, [selectedId]);
   useEffect(() => { if (project?.status !== "ready") setExploring(false); }, [project?.status]);
   const select = (id: string) => { setSelectedId(id); setExploring(false); setSidebarOpen(false); };
   const created = (createdProject: Project) => { queryClient.invalidateQueries({ queryKey: ["projects"] }); setShowNew(false); select(createdProject.id); };

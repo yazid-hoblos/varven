@@ -136,7 +136,7 @@ def project_files_from_path(project_id: str, payload: PathImport) -> dict:
     if not path_is_allowed(directory):
         raise HTTPException(
             status_code=403,
-            detail="Path is outside VARVIZ_ALLOWED_INPUT_ROOTS. Mount or explicitly allow the dataset directory.",
+            detail="Path is outside VARVEN_ALLOWED_INPUT_ROOTS. Mount or explicitly allow the dataset directory.",
         )
     if not directory.is_dir():
         raise HTTPException(status_code=400, detail="The supplied path is not a readable directory")

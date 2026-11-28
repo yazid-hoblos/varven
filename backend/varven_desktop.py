@@ -23,7 +23,7 @@ DEFAULT_PORT = 8765
 
 
 def application_data_dir() -> Path:
-    override = os.environ.get("VARVIZ_DATA_DIR")
+    override = os.environ.get("VARVEN_DATA_DIR")
     if override:
         return Path(override).expanduser().resolve()
     system = platform.system()
@@ -39,7 +39,7 @@ def application_data_dir() -> Path:
 def configure_environment(data_dir: Path | None = None) -> Path:
     target = (data_dir or application_data_dir()).resolve()
     target.mkdir(parents=True, exist_ok=True)
-    os.environ.setdefault("VARVIZ_DATA_DIR", str(target))
+    os.environ.setdefault("VARVEN_DATA_DIR", str(target))
     os.environ.setdefault("VARVEN_DESKTOP_MODE", "1")
     return target
 
@@ -115,7 +115,7 @@ def run_enrichment_worker(project_id: str) -> int:
 
 def self_test() -> int:
     with tempfile.TemporaryDirectory(prefix="varven-desktop-check-") as temporary:
-        os.environ["VARVIZ_DATA_DIR"] = temporary
+        os.environ["VARVEN_DATA_DIR"] = temporary
         configure_environment(Path(temporary))
         from app.config import FRONTEND_DIST, ensure_data_directories
         from app.database import init_db

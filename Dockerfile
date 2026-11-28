@@ -9,8 +9,8 @@ FROM python:3.11-slim AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app/backend \
-    VARVIZ_DATA_DIR=/app/data \
-    VARVIZ_ALLOWED_INPUT_ROOTS=/datasets
+    VARVEN_DATA_DIR=/app/data \
+    VARVEN_ALLOWED_INPUT_ROOTS=/datasets
 WORKDIR /app
 COPY backend/requirements.txt /app/backend/requirements.txt
 RUN pip install --no-cache-dir -r /app/backend/requirements.txt

@@ -46,14 +46,14 @@ Open `http://localhost:8000`.
 ## Docker
 
 ```bash
-VARVIZ_DATASET_DIR=/path/to/tables docker compose up --build
+VARVEN_DATASET_DIR=/path/to/tables docker compose up --build
 ```
 
 The source directory is mounted read-only at `/datasets`. Application data is stored under `data/`.
 
 ## Optional enrichment
 
-Copy `.env.example` to `.env` and configure the required values. OMIM requires `OMIM_API_KEY`. ClinVar requires `NCBI_EMAIL` and `VARVIZ_GENOME_BUILD` set to `GRCh37` or `GRCh38`.
+Copy `.env.example` to `.env` and configure the required values. OMIM requires `OMIM_API_KEY`. ClinVar requires `NCBI_EMAIL` and `VARVEN_GENOME_BUILD` set to `GRCh37` or `GRCh38`.
 
 ## Tests
 
